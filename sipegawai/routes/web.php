@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PegawaiController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -10,10 +11,7 @@ Route::get('/struktur', fn () => view('halaman', [
     'keterangan' => 'Soal 5a dan 5f. Dikerjakan di tahap berikutnya.',
 ]));
 
-Route::get('/pegawai', fn () => view('halaman', [
-    'judul' => 'Pegawai',
-    'keterangan' => 'Soal 5a, 5e, 5g, 5i, 5j dan CRUD pegawai. Dikerjakan di tahap berikutnya.',
-]));
+Route::get('/pegawai', [PegawaiController::class, 'index']);
 
 Route::get('/departemen', fn () => view('halaman', [
     'judul' => 'Departemen',
