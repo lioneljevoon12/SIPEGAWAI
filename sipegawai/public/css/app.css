@@ -1,0 +1,14 @@
+body {
+    background: #f4f4f4;
+    font-size: 14px;
+}
+
+.sidebar {
+    background: #ffffff;
+    border-right: 1px solid #dddddd;
+    min-height: calc(100vh - 56px);
+}
+
+.table th {
+    background: #e9ecef;
+}
