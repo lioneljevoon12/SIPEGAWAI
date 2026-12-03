@@ -11,7 +11,7 @@ Route::get('/struktur', fn () => view('halaman', [
     'keterangan' => 'Soal 5a dan 5f. Dikerjakan di tahap berikutnya.',
 ]));
 
-Route::get('/pegawai', [PegawaiController::class, 'index']);
+Route::resource('pegawai', PegawaiController::class)->except('show');
 
 Route::get('/departemen', fn () => view('halaman', [
     'judul' => 'Departemen',

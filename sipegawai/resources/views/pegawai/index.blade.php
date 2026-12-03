@@ -3,8 +3,11 @@
 @section('title', 'Pegawai')
 
 @section('content')
-    <h4>Data Pegawai</h4>
-    <p class="text-muted small">Sumber data: view v_pegawai_dept + self join atasan</p>
+    <div class="d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Data Pegawai</h4>
+        <a href="{{ url('/pegawai/create') }}" class="btn btn-primary btn-sm">+ Tambah Pegawai</a>
+    </div>
+    <p class="text-muted small mt-1">Sumber data: view v_pegawai_dept + self join atasan</p>
 
     <form method="GET" action="{{ url('/pegawai') }}" class="row g-2 mb-3">
         <div class="col-md-4">
@@ -35,6 +38,7 @@
                 <th>Atasan</th>
                 <th class="text-end">Gaji</th>
                 <th>Proyek</th>
+                <th>Aksi</th>
             </tr>
         </thead>
         <tbody>
@@ -50,10 +54,18 @@
                     <td class="{{ $p->jumlah_proyek == 0 ? 'table-warning' : '' }}">
                         {{ $p->jumlah_proyek == 0 ? 'tanpa proyek' : $p->jumlah_proyek }}
                     </td>
+                    <td>
+                        <a href="{{ url('/pegawai/' . $p->id_pegawai . '/edit') }}" class="btn btn-sm btn-outline-secondary">Ubah</a>
+                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                data-bs-toggle="modal" data-bs-target="#modalHapus"
+                                data-id="{{ $p->id_pegawai }}" data-nama="{{ $p->nama }}">
+                            Hapus
+                        </button>
+                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" class="text-center text-muted">Data tidak ditemukan.</td>
+                    <td colspan="7" class="text-center text-muted">Data tidak ditemukan.</td>
                 </tr>
             @endforelse
         </tbody>
@@ -77,4 +89,37 @@
             </ul>
         </nav>
     @endif
+
+    {{-- Modal konfirmasi hapus --}}
+    <div class="modal fade" id="modalHapus" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="formHapus" method="POST" action="">
+                    @csrf
+                    @method('DELETE')
+                    <div class="modal-header">
+                        <h5 class="modal-title">Konfirmasi Hapus</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        Yakin ingin menghapus pegawai <strong id="namaHapus"></strong>?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-danger">Ya, Hapus</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 @endsection
+
+@push('scripts')
+<script>
+    document.getElementById('modalHapus').addEventListener('show.bs.modal', function (e) {
+        var tombol = e.relatedTarget;
+        document.getElementById('namaHapus').textContent = tombol.getAttribute('data-nama');
+        document.getElementById('formHapus').action = '{{ url('/pegawai') }}/' + tombol.getAttribute('data-id');
+    });
+</script>
+@endpush
