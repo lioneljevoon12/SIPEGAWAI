@@ -3,16 +3,14 @@
 use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\DepartemenController;
 use App\Http\Controllers\ProyekController;
+use App\Http\Controllers\StrukturController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 
 Route::redirect('/', '/pegawai');
 
-Route::get('/struktur', fn () => view('halaman', [
-    'judul' => 'Struktur Organisasi',
-    'keterangan' => 'Soal 5a dan 5f. Dikerjakan di tahap berikutnya.',
-]));
+Route::get('/struktur', [StrukturController::class, 'index'])->name('struktur');
 
 Route::resource('pegawai', PegawaiController::class)->except('show');
 

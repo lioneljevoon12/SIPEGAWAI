@@ -48,4 +48,30 @@ class Pegawai extends Model
 
         return (int) $hasil->total;
     }
+    public static function semuaHubungan(): array
+    {
+        // Soal 5a (id_pegawai dan id_atasan ditambahkan untuk membangun pohon)
+        return DB::select("
+            SELECT p.id_pegawai,
+                p.id_atasan,
+                p.nama AS pegawai,
+                IFNULL(a.nama, '-') AS atasan
+            FROM pegawai p
+            LEFT JOIN pegawai a ON p.id_atasan = a.id_pegawai
+            ORDER BY p.nama
+        ");
+    }
+
+    public static function atasanBanyakBawahan(string $cari = ''): array
+    {
+        // Soal 5f
+        return DB::select("
+            SELECT a.nama AS atasan, COUNT(*) AS jumlah_bawahan
+            FROM pegawai p
+            JOIN pegawai a ON p.id_atasan = a.id_pegawai
+            WHERE a.nama LIKE ?
+            GROUP BY a.id_pegawai, a.nama
+            HAVING COUNT(*) >= 3
+        ", ['%' . $cari . '%']);
+    }
 }
