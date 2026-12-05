@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\DepartemenController;
+use App\Http\Controllers\ProyekController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -20,10 +21,15 @@ Route::resource('departemen', DepartemenController::class)
     ->names(['index' => 'departemen'])
     ->parameters(['departemen' => 'departemen']);
 
-Route::get('/proyek', fn () => view('halaman', [
-    'judul' => 'Proyek',
-    'keterangan' => 'Soal 5d, 5i dan kelola penugasan. Dikerjakan di tahap berikutnya.',
-]));
+Route::get('proyek/{proyek}/tim', [ProyekController::class, 'tim'])->name('proyek.tim');
+Route::post('proyek/{proyek}/tim', [ProyekController::class, 'timTambah'])->name('proyek.tim.tambah');
+Route::put('proyek/{proyek}/tim/{pegawai}', [ProyekController::class, 'timUbah'])->name('proyek.tim.ubah');
+Route::delete('proyek/{proyek}/tim/{pegawai}', [ProyekController::class, 'timHapus'])->name('proyek.tim.hapus');
+
+Route::resource('proyek', ProyekController::class)
+    ->except('show')
+    ->names(['index' => 'proyek'])
+    ->parameters(['proyek' => 'proyek']);
 
 Route::get('/penggajian', fn () => view('halaman', [
     'judul' => 'Penggajian',
