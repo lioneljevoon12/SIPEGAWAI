@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\DepartemenController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+
 
 Route::redirect('/', '/pegawai');
 
@@ -13,10 +15,10 @@ Route::get('/struktur', fn () => view('halaman', [
 
 Route::resource('pegawai', PegawaiController::class)->except('show');
 
-Route::get('/departemen', fn () => view('halaman', [
-    'judul' => 'Departemen',
-    'keterangan' => 'Soal 5b, 5c, 5h. Dikerjakan di tahap berikutnya.',
-]));
+Route::resource('departemen', DepartemenController::class)
+    ->except('show')
+    ->names(['index' => 'departemen'])
+    ->parameters(['departemen' => 'departemen']);
 
 Route::get('/proyek', fn () => view('halaman', [
     'judul' => 'Proyek',
