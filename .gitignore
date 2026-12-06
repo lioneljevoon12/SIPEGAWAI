@@ -1,0 +1,5 @@
+﻿# Laporan dan tangkapan layar hanya disimpan lokal
+docs/*.pdf
+docs/*.docx
+docs/screenshots/
+docs/~$*
