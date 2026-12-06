@@ -12,3 +12,22 @@ body {
 .table th {
     background: #e9ecef;
 }
+
+.navbar-brand {
+    font-weight: 600;
+    letter-spacing: .3px;
+}
+
+.card-header {
+    font-weight: 600;
+    background: #e9ecef;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+.btn-sm + .btn-sm {
+    margin-left: 2px;
+}
