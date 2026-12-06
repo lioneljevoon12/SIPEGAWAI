@@ -1,10 +1,10 @@
 <?php
 
 use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\PenggajianController;
 use App\Http\Controllers\DepartemenController;
 use App\Http\Controllers\ProyekController;
 use App\Http\Controllers\StrukturController;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 
@@ -29,17 +29,5 @@ Route::resource('proyek', ProyekController::class)
     ->names(['index' => 'proyek'])
     ->parameters(['proyek' => 'proyek']);
 
-Route::get('/penggajian', fn () => view('halaman', [
-    'judul' => 'Penggajian',
-    'keterangan' => 'Soal 5e dan 5j. Dikerjakan di tahap berikutnya.',
-]));
-
-Route::get('/cek-db', function () {
-    return [
-        'departemen' => DB::table('departemen')->count(),
-        'pegawai'    => DB::table('pegawai')->count(),
-        'proyek'     => DB::table('proyek')->count(),
-        'penugasan'  => DB::table('penugasan')->count(),
-        'view_v_pegawai_dept' => count(DB::select('SELECT * FROM v_pegawai_dept')),
-    ];
-});
+Route::get('/penggajian', [PenggajianController::class, 'index'])->name('penggajian');
+Route::post('/penggajian', [PenggajianController::class, 'terapkan'])->name('penggajian.terapkan');

@@ -74,4 +74,54 @@ class Pegawai extends Model
             HAVING COUNT(*) >= 3
         ", ['%' . $cari . '%']);
     }
+
+    public static function pratinjauKenaikan(float $persen, int $idDept): array
+    {
+        // Pratinjau Soal 5e (hanya SELECT, belum mengubah data)
+        return DB::select("
+            SELECT p.nama, p.jabatan, p.gaji AS gaji_lama,
+                   ROUND(p.gaji * (1 + ? / 100), 2) AS gaji_baru
+            FROM pegawai p
+            JOIN departemen d ON p.id_dept = d.id_dept
+            WHERE d.id_dept = ?
+            ORDER BY p.nama
+        ", [$persen, $idDept]);
+    }
+
+    // Mengembalikan jumlah baris yang berubah. Panggil di dalam DB::transaction.
+    public static function naikkanGaji(float $persen, int $idDept): int
+    {
+        // Soal 5e
+        return DB::update("
+            UPDATE pegawai p
+            JOIN departemen d ON p.id_dept = d.id_dept
+            SET p.gaji = p.gaji * (1 + ? / 100)
+            WHERE d.id_dept = ?
+        ", [$persen, $idDept]);
+    }
+
+    public static function daftarGaji(string $cari = ''): array
+    {
+        // Daftar dimuat ulang dari view v_pegawai_dept
+        $like = '%' . $cari . '%';
+
+        return DB::select("
+            SELECT nama, jabatan, gaji, nama_dept, id_pegawai
+            FROM v_pegawai_dept
+            WHERE nama LIKE ? OR jabatan LIKE ? OR nama_dept LIKE ?
+            ORDER BY id_pegawai
+        ", [$like, $like, $like]);
+    }
+
+    public static function anomaliGaji(): array
+    {
+        // Soal 5j
+        return DB::select("
+            SELECT p.nama AS pegawai, p.gaji AS gaji_pegawai,
+                   a.nama AS atasan, a.gaji AS gaji_atasan
+            FROM pegawai p
+            JOIN pegawai a ON p.id_atasan = a.id_pegawai
+            WHERE p.gaji > a.gaji
+        ");
+    }
 }
